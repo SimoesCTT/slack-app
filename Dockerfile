@@ -7,4 +7,4 @@ RUN useradd -m appuser && mkdir -p /data && chown appuser /data
 USER appuser
 ENV PORT=3000 SLACK_DATA_DIR=/data
 EXPOSE 3000
-CMD ["gunicorn", "--bind", "0.0.0.0:3000", "--workers", "2", "--chdir", "src", "app:flask_app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:3000", "--workers", "1", "--chdir", "src", "app:flask_app"]
