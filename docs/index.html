@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimoesCTT Tools for Slack</title></head>
+<body>
+<h1>SimoesCTT Tools for Slack</h1>
+<p>Six ops tools in one Slack app: RPM spec audit (<code>/ctt-ferrilint</code>),
+offline SQL-injection pattern analysis (<code>/ctt-tesseract</code>), EWMA metric
+anomaly alerts (<code>/ctt-riemann</code>), Linux server health alerts
+(<code>/ctt-watchtower</code>), UniC static check — code is never executed in
+Slack (<code>/ctt-unic</code>) — and read-only robot fleet status that never
+controls a robot (<code>/ctt-constantine</code>).</p>
+<h2>Install</h2>
+<!-- Replace YOUR-HOST and add the Add to Slack button URL from your app's
+     Manage Distribution page once public distribution is activated. -->
+<p><a href="https://YOUR-HOST/slack/install">Add to Slack</a></p>
+<p>After installing, invite the bot to a private channel if needed
+(<code>/invite @SimoesCTT Tools</code>), then try
+<code>/ctt-tesseract analyze 1 UNION SELECT password FROM users</code> or
+<code>/ctt-watchtower test</code>. Alert webhooks and agent scripts are in the
+<a href="https://github.com/SimoesCTT/slack-app">GitHub README</a>.</p>
+<h2>Privacy &amp; support</h2>
+<p><a href="PRIVACY.md">Privacy policy</a> · <a href="SUPPORT.md">Support</a>
+(email amexsimoes@gmail.com, response within 2 business days).</p>
+</body></html>
