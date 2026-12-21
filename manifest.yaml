@@ -1,0 +1,65 @@
+# SimoesCTT Tools for Slack — app manifest.
+# Replace YOUR-HOST with your public HTTPS host before importing at
+# https://api.slack.com/apps (Create New App -> From a manifest).
+# Marketplace apps must use public HTTPS endpoints (TLS 1.2+), not Socket Mode.
+_metadata:
+  major_version: 1
+  minor_version: 1
+display_information:
+  name: SimoesCTT Tools
+  description: RPM audit, SQLi triage, anomaly, server, UniC check and robot status alerts
+  long_description: >-
+    Six SimoesCTT ops tools in one Slack app. /ctt-ferrilint audits pasted RPM
+    spec text. /ctt-tesseract does offline SQL-injection pattern analysis and
+    never fetches URLs. /ctt-riemann shows EWMA metric anomaly alerts fed by a
+    secret-authenticated webhook. /ctt-watchtower shows Linux server health
+    alerts (disk, memory, load, failed services). /ctt-unic statically checks
+    Uni snippets and never executes code in Slack. /ctt-constantine shows
+    read-only robot fleet status and fault alerts and never controls a robot.
+  background_color: "#1a1a2e"
+features:
+  bot_user:
+    display_name: SimoesCTT Tools
+    always_online: false
+  slash_commands:
+    - command: /ctt-ferrilint
+      url: https://YOUR-HOST/slack/events
+      description: Audit pasted RPM spec text
+      usage_hint: "audit <spec text> | help"
+      should_escape: false
+    - command: /ctt-tesseract
+      url: https://YOUR-HOST/slack/events
+      description: Offline SQL injection pattern analysis
+      usage_hint: "analyze <SQL or URL query> | help"
+      should_escape: false
+    - command: /ctt-riemann
+      url: https://YOUR-HOST/slack/events
+      description: EWMA metric anomaly alerts
+      usage_hint: "status | test | help"
+      should_escape: false
+    - command: /ctt-watchtower
+      url: https://YOUR-HOST/slack/events
+      description: Linux server health alerts
+      usage_hint: "status | test | help"
+      should_escape: false
+    - command: /ctt-unic
+      url: https://YOUR-HOST/slack/events
+      description: Static check of Uni snippets (never executes code)
+      usage_hint: "check <code> | help"
+      should_escape: false
+    - command: /ctt-constantine
+      url: https://YOUR-HOST/slack/events
+      description: Read-only robot fleet status alerts
+      usage_hint: "status | test | help"
+      should_escape: false
+oauth_config:
+  redirect_urls:
+    - https://YOUR-HOST/slack/oauth_redirect
+  scopes:
+    bot:
+      - commands
+      - chat:write
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
